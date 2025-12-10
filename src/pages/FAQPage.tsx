@@ -1,24 +1,68 @@
 export default function FAQPage() {
   return (
-    <div style={{ padding: "60px 20px", maxWidth: 900, margin: "0 auto" }}>
-      <h1>Frequently Asked Questions</h1>
+    <div style={container}>
+      <div style={header}>
+        <h1 style={title}>Frequently Asked Questions</h1>
+        <p style={subtitle}>Quick answers to your most common queries</p>
+      </div>
 
-      <div style={{ marginTop: 30 }}>
-        <h4>How long does apostille take?</h4>
-        <p>Usually 3–7 working days depending on document type.</p>
+      <div style={grid}>
+        <div style={card}>
+          <h4>How long does apostille processing take?</h4>
+          <p>Usually 3–7 working days depending on document type.</p>
+        </div>
 
-        <h4>Do you provide visa assistance for all countries?</h4>
-        <p>Yes, we assist with visas for most major countries worldwide.</p>
+        <div style={card}>
+          <h4>Do you provide visa services for all countries?</h4>
+          <p>Yes, we assist with tourist, business, student & work visas.</p>
+        </div>
 
-        <h4>Is document pickup & delivery available?</h4>
-        <p>Yes, we offer secure document pickup & delivery services.</p>
+        <div style={card}>
+          <h4>Is document legalisation mandatory for abroad?</h4>
+          <p>Yes, for most countries it is required for official purposes.</p>
+        </div>
 
-        <h4>Are your charges transparent?</h4>
-        <p>Yes, we maintain complete transparency in pricing.</p>
-
-        <h4>Can students apply through you?</h4>
-        <p>Yes, we handle student visas and education document processing.</p>
+        <div style={card}>
+          <h4>Do you offer doorstep document pickup?</h4>
+          <p>Yes, we provide secure pickup & drop services in select cities.</p>
+        </div>
       </div>
     </div>
   );
 }
+
+const container = {
+  maxWidth: "1100px",
+  margin: "90px auto",
+  padding: "0 20px",
+};
+
+const header = {
+  textAlign: "center" as const,
+  marginBottom: "40px",
+};
+
+const title = {
+  fontSize: "36px",
+  fontWeight: "bold",
+  color: "#0b4db8",
+};
+
+const subtitle = {
+  fontSize: "17px",
+  color: "#666",
+};
+
+const grid = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+  gap: "25px",
+};
+
+const card = {
+  background: "white",
+  padding: "25px",
+  borderRadius: "18px",
+  boxShadow: "0 12px 30px rgba(0,0,0,0.08)",
+  transition: "0.3s",
+};

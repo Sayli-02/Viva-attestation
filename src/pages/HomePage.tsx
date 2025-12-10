@@ -1,73 +1,119 @@
+// import ServiceCard from "../components/ServiceCard";
+
 export default function HomePage() {
   return (
-    <div style={{ padding: "60px 20px", textAlign: "center" }}>
-      
+    <>
       {/* HERO */}
-      <section
-        style={{
-          background: "linear-gradient(135deg, #0a4aa3, #1f6fe0)",
-          color: "#fff",
-          padding: "80px 30px",
-          borderRadius: 20,
-        }}
-      >
-        <h1 style={{ fontSize: 42, marginBottom: 15 }}>
-          VIVA ATTESTATION
-        </h1>
-
-        <p style={{ fontSize: 18, maxWidth: 700, margin: "0 auto" }}>
-          20+ Years of Trusted Passport, Visa, Apostille & Document Legalisation Services
-        </p>
-
+      <section style={hero}>
+        <h1>VIVA ATTESTATION</h1>
+        <p>20+ Years of Trusted Passport, Visa & Legalisation Services</p>
         <button
-          style={{
-            marginTop: 30,
-            padding: "12px 30px",
-            background: "#fff",
-            color: "#0a4aa3",
-            border: "none",
-            borderRadius: 30,
-            fontWeight: "bold",
-            cursor: "pointer",
-          }}
-        >
-          Get Started
-        </button>
+  style={cta}
+  onClick={() => {
+    const section = document.getElementById("services");
+    section?.scrollIntoView({ behavior: "smooth" });
+  }}
+>
+  Get Started
+</button>
+
+
       </section>
 
-      {/* SERVICES PREVIEW */}
-      <section style={{ marginTop: 80 }}>
-        <h2 style={{ marginBottom: 40 }}>Our Core Services</h2>
+      {/* SERVICES SECTION */}
+<section id="services" style={servicesSection}>
+  <h2 style={servicesTitle}>Our Core Services</h2>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            flexWrap: "wrap",
-            gap: 30,
-          }}
-        >
-          {["Passport Services", "Visa Processing", "Apostille & Attestation"].map(
-            (service) => (
-              <div
-                key={service}
-                style={{
-                  width: 260,
-                  padding: 20,
-                  borderRadius: 14,
-                  background: "#fff",
-                  boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
-                }}
-              >
-                <h3>{service}</h3>
-                <p style={{ fontSize: 14, marginTop: 10 }}>
-                  Professional handling with fast processing and full transparency.
-                </p>
-              </div>
-            )
-          )}
-        </div>
-      </section>
+  <div style={servicesGrid}>
+    <div style={serviceCard}>
+      <h3 style={cardTitle}>Passport Services</h3>
+      <p>New passport, renewal, corrections & tatkal services.</p>
     </div>
+
+    <div style={serviceCard}>
+      <h3 style={cardTitle}>Visa Processing</h3>
+      <p>Tourist, student, business & work visas.</p>
+    </div>
+
+    <div style={serviceCard}>
+      <h3 style={cardTitle}>Apostille & Attestation</h3>
+      <p>MEA apostille, embassy & document legalization.</p>
+    </div>
+  </div>
+</section>
+
+    </>
   );
 }
+
+const hero = {
+  width: "100%",
+  maxWidth: "1200px",
+  margin: "40px auto",
+  padding: "70px 20px",
+  borderRadius: "25px",
+  background: "linear-gradient(135deg, #0a4aa3, #1e73ff)",
+  color: "#fff",
+  textAlign: "center" as const,
+};
+
+const cta = {
+  marginTop: "25px",
+  padding: "12px 30px",
+  borderRadius: "30px",
+  border: "none",
+  background: "#ffffff",
+  color: "#0a4aa3",
+  fontWeight: "bold",
+  cursor: "pointer",
+};
+
+
+// // const servicesSection = {
+//   padding: "80px 20px",
+//   textAlign: "center" as const,
+// };
+
+// const grid = {
+//   marginTop: "40px",
+//   display: "grid",
+//   gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+//   gap: "25px",
+//   maxWidth: "1200px",
+//   marginInline: "auto",
+// };
+
+const servicesSection = {
+  padding: "80px 20px",
+  textAlign: "center" as const,
+};
+
+const servicesTitle = {
+  fontSize: "32px",
+  fontWeight: "bold",
+  marginBottom: "40px",
+};
+
+const servicesGrid = {
+  maxWidth: "1100px",
+  margin: "0 auto",
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+  gap: "30px",
+};
+
+const serviceCard = {
+  background: "#fff",
+  borderRadius: "18px",
+  padding: "30px",
+  boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
+  textAlign: "left" as const,
+  transition: "0.3s",
+};
+
+const cardTitle = {
+  fontSize: "20px",
+  fontWeight: "bold",
+  marginBottom: "10px",
+  color: "#0a4aa3",
+};

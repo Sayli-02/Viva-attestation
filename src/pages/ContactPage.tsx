@@ -1,106 +1,75 @@
-export default function ContactSection() {
+export default function ContactPage() {
   return (
-    <div
-      style={{
-        padding: "90px 20px",
-        background: "#ffffff",
-        textAlign: "center",
-      }}
-    >
-      <h2 style={{ fontSize: 32, marginBottom: 10 }}>
-        Get in Touch with VIVA ATTESTATION
-      </h2>
+    <div style={container}>
+      <div style={header}>
+        <h1 style={title}>Get in Touch</h1>
+        <p style={subtitle}>
+          Our team is ready to assist you with fast and reliable documentation
+          support.
+        </p>
+      </div>
 
-      <p style={{ fontSize: 16, marginBottom: 50 }}>
-        We’re here to help you with Passport, Visa, Apostille & Legalisation services.
-      </p>
+      <div style={card}>
+        <div style={row}>
+          <strong>📍 Office Address</strong>
+          <span>Dombivali East, Thane 421503</span>
+        </div>
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          flexWrap: "wrap",
-          gap: 40,
-          maxWidth: 1000,
-          margin: "0 auto",
-        }}
-      >
-        {/* CONTACT FORM */}
-        <form
-          style={{
-            width: 420,
-            maxWidth: "100%",
-            padding: 30,
-            borderRadius: 18,
-            background: "#f4f7fb",
-            boxShadow: "0 10px 25px rgba(0,0,0,0.08)",
-            textAlign: "left",
-          }}
-        >
-          <input style={inputStyle} placeholder="Full Name" />
-          <input style={inputStyle} placeholder="Email Address" />
-          <input style={inputStyle} placeholder="Phone Number" />
-          <textarea
-            style={{ ...inputStyle, height: 100 }}
-            placeholder="How can we help you?"
-          />
+        <div style={row}>
+          <strong>📞 Phone</strong>
+          <span>+91-9096462521</span>
+        </div>
 
-          <button
-            style={{
-              marginTop: 15,
-              padding: "12px 28px",
-              background: "#0a4aa3",
-              color: "#fff",
-              border: "none",
-              borderRadius: 30,
-              fontWeight: "bold",
-              cursor: "pointer",
-              width: "100%",
-            }}
-          >
-            Send Enquiry
-          </button>
-        </form>
+        <div style={row}>
+          <strong>📧 Email</strong>
+          <span>vivaattestation@gmail.com</span>
+        </div>
 
-        {/* CONTACT INFO */}
-        <div
-          style={{
-            width: 300,
-            maxWidth: "100%",
-            padding: 30,
-            borderRadius: 18,
-            background: "#0a4aa3",
-            color: "#fff",
-            textAlign: "left",
-          }}
-        >
-          <h3 style={{ marginBottom: 20 }}>Contact Information</h3>
-
-          <p><b>Email:</b> vivaattestation@gmail.com</p>
-          <p><b>Phone:</b> +91-9096462521</p>
-          <p><b>Office:</b> Mumbai, Maharashtra</p>
-
-          <div
-            style={{
-              marginTop: 30,
-              padding: 20,
-              background: "#1f6fe0",
-              borderRadius: 12,
-              textAlign: "center",
-            }}
-          >
-            Open: Mon–Sat, 10AM–7PM
-          </div>
+        <div style={row}>
+          <strong>🕘 Working Hours</strong>
+          <span>Mon – Sat, 10:00 AM – 7:00 PM</span>
         </div>
       </div>
     </div>
   );
 }
 
-const inputStyle: React.CSSProperties = {
-  width: "100%",
-  padding: "12px",
-  marginBottom: 12,
-  borderRadius: 8,
-  border: "1px solid #ccc",
+const container = {
+  maxWidth: "900px",
+  margin: "90px auto",
+  padding: "0 20px",
+};
+
+const header = {
+  textAlign: "center" as const,
+  marginBottom: "35px",
+};
+
+const title = {
+  fontSize: "36px",
+  fontWeight: "bold",
+  color: "#0b4db8",
+  marginBottom: "10px",
+};
+
+const subtitle = {
+  fontSize: "17px",
+  color: "#666",
+};
+
+const card = {
+  background: "linear-gradient(to right, #ffffff, #f4f8ff)",
+  padding: "35px",
+  borderRadius: "22px",
+  boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
+};
+
+const row = {
+  display: "flex",
+  flexDirection: "column" as const,
+  gap: "6px",
+  fontSize: "16px",
+  color: "#333",
+  padding: "12px 0",
+  borderBottom: "1px solid #e6ecff",
 };

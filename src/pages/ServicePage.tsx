@@ -1,9 +1,10 @@
+// import ServiceCard from "../components/ServiceCard";
 export default function ServicesSection() {
   const services = [
     {
       title: "Passport Services",
       desc: "New passport, renewal, corrections & Tatkal processing.",
-      image: "https://tse2.mm.bing.net/th/id/OIP.BgJ7UdYPe3d1w0vghAvKCgHaGx?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+      image: "https://wallpapers.com/images/hd/passport-pictures-huctncquz2fzv1ht.jpg",
     },
     {
       title: "Visa Processing",

@@ -5,19 +5,30 @@ type Props = {
 
 export default function ServiceCard({ title, description }: Props) {
   return (
-    <div
-      style={{
-        width: "260px",
-        maxWidth: "100%",
-        padding: 20,
-        borderRadius: 12,
-        background: "#fff",
-        boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
-        textAlign: "left",
-      }}
-    >
-      <h3 style={{ marginBottom: 10 }}>{title}</h3>
-      <p style={{ fontSize: 14, lineHeight: 1.6 }}>{description}</p>
+    <div style={card}>
+      <h3 style={titleStyle}>{title}</h3>
+      <p style={descStyle}>{description}</p>
     </div>
   );
 }
+
+const card = {
+  display: "grid",
+  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+  gap: "25px",
+  padding: "60px 20px",
+  maxWidth: "1200px",
+  margin: "0 auto",
+};
+
+
+const titleStyle = {
+  marginBottom: "10px",
+  color: "#0b4db8",
+};
+
+const descStyle = {
+  color: "#444",
+  fontSize: "15px",
+  lineHeight: "1.6",
+};
